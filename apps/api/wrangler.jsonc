@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "replace-with-product-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "replace-with-product-db-preview",
+      "database_id": "replace-with-preview-db-id",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "env": {
+    "production": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "replace-with-product-db-prod",
+          "database_id": "replace-with-prod-db-id",
+          "migrations_dir": "drizzle"
+        }
+      ]
+    }
+  }
+}
