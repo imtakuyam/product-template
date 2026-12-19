@@ -1,0 +1,56 @@
+# CLAUDE.md
+
+## このプロダクトについて
+- 誰の：（ペルソナを一文で）
+- どんな困りごとを：（一文で）
+- いくらで：（価格）
+
+## 構成
+- apps/api：Cloudflare Workers + Hono + D1 + Better Auth
+- apps/web：Next.js（vinext）on Cloudflare Workers
+- apps/mobile：Expo（Expo Router）
+- packages/shared：API の型とバリデーション。web と mobile は必ずここの型を使う
+- パッケージ管理は pnpm
+
+## アーキテクチャ（DDD）
+- apps/api/src は domain / application / infrastructure / presentation の4層
+- 依存は presentation → application → domain の一方向。infrastructure は domain のインターフェースを実装する
+- domain は Hono、D1、外部ライブラリに依存しない
+- ビジネスルールは domain に書く。ルートやリポジトリには書かない
+- ユースケースは1つにつき1ファイル
+- web と mobile は src/features/ の下に機能ごとのフォルダを作る
+- 集約やドメインイベントは、必要になるまで入れない
+
+## 開発のルール
+- 1 Issue = 1 PR。Issue にない変更はしない
+- Issue は、単体でユーザーに価値が届く単位。画面・API・DB を縦に薄く切る。層や作業で分けない
+- 差分はおよそ200行以内が目安。超えそうなら、実装する前に「価値をさらに小さくする分割」を提案する
+- マージ後、Issue の振り返り欄（価値は届いたか、想定と違ったこと）の下書きを PR に書く
+- PR の説明には「対応する Issue」「何を変えたか」「どう確認すればいいか」を書く
+- PR を出す前に型チェック（strict）、Biome、テストを通す
+- DB の変更は必ずマイグレーションファイルで行う
+- 新しいライブラリを入れるときは、理由を PR に書く
+- 秘密情報はコードに書かず、環境変数と wrangler の secret を使う
+
+## セキュリティ
+- 認証は presentation 層のミドルウェアで行う
+- 粗い認可（ログイン済みか、プラン）は application 層のユースケースの入口で確認する
+- 持ち主など業務ルールとしての認可は domain 層に書く（例：entity.canEditBy(userId)）。ユースケースはその結果で処理を止める
+- 持ち主がいるデータのリポジトリは、必ず ownerId を引数に取る（例：findById(id, ownerId)）。ownerId なしで取得できるメソッドは作らない
+- 「他人の ID で拒否される」テストを必ず書く
+- 入力は presentation 層で zod で検証する
+- SQL はプレースホルダか Drizzle 経由。文字列連結は禁止
+- 秘密情報をコード、ログ、EXPO_PUBLIC_ の変数に入れない
+- 価格や課金状態はサーバー側で決め、クライアントの値を信用しない
+- Stripe の Webhook は署名を検証する
+- 書き込み系の API を追加するときは、レート制限の対象にする
+
+## 書き方
+- 関数は短く、1つのことだけをする
+- 名前は役割が分かるものにする。省略しない
+- コメントは「なぜ」だけ書く
+- 同じ処理が2回出たら共通化を検討する
+
+## 優先順位
+- 完成度より、早く出して売れるか確かめることを優先する
+- 迷ったら、一番小さく実装できる方を選ぶ
