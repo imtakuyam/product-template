@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { createAuth } from "./infrastructure/auth/auth";
+import { notesRoute } from "./presentation/routes/notes";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -9,6 +10,8 @@ app.get("/health", (c) => c.json({ ok: true }));
 app.on(["GET", "POST"], "/api/auth/*", (c) =>
   createAuth(c.env).handler(c.req.raw),
 );
+
+app.route("/api/notes", notesRoute);
 
 // 動作確認用のログインページ。手元でだけ動く。Web ができたら消す
 app.get("/dev/login", (c) => {
