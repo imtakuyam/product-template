@@ -1,0 +1,20 @@
+import { drizzleAdapter } from "@better-auth/drizzle-adapter";
+import { betterAuth } from "better-auth";
+import { drizzle } from "drizzle-orm/d1";
+import * as schema from "../db/schema";
+
+// Workers では DB がリクエストの中でしか使えないので、毎回ここで作る
+export function createAuth(env: Env) {
+  const db = drizzle(env.DB, { schema });
+  return betterAuth({
+    baseURL: env.BETTER_AUTH_URL,
+    secret: env.BETTER_AUTH_SECRET,
+    database: drizzleAdapter(db, { provider: "sqlite", schema }),
+    socialProviders: {
+      google: {
+        clientId: env.GOOGLE_CLIENT_ID,
+        clientSecret: env.GOOGLE_CLIENT_SECRET,
+      },
+    },
+  });
+}
