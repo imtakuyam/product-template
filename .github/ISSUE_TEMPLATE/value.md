@@ -1,5 +1,5 @@
 ---
-name: 価値
+name: 価値の Issue
 about: ユーザーに届く価値を1つ書く Issue
 title: ""
 labels: []
