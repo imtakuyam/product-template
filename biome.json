@@ -11,7 +11,8 @@
       "**",
       "!**/worker-configuration.d.ts",
       "!**/drizzle/meta",
-      "!**/auth-schema.ts"
+      "!**/auth-schema.ts",
+      "!.github/ISSUE_TEMPLATE"
     ]
   },
   "formatter": {
