@@ -1,4 +1,5 @@
 export * from "./auth-schema";
+
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 // テンプレート用のサンプル。プロダクトを作るときに置き換える
