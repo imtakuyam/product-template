@@ -1,0 +1,36 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["* 0-9 * * 1"],
+  "minimumReleaseAge": "3 days",
+  "dependencyDashboard": { "enabled": true },
+  "platformAutomerge": true,
+  "packageRules": [
+    {
+      "description": "Actions は1つの PR にまとめる",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Actions の SHA（digest）更新だけ自動マージ",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "automerge": true
+    },
+    {
+      "description": "npm のメジャー以外は週1回の PR にまとめて手動マージ",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "npm（メジャー以外）",
+      "automerge": false
+    },
+    {
+      "description": "開発用ツールのパッチだけ自動マージ（まとめ PR から外す）",
+      "matchPackageNames": ["@biomejs/biome", "vitest", "@types/**"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "開発ツールのパッチ",
+      "automerge": true
+    }
+  ]
+}
