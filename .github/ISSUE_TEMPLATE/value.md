@@ -1,5 +1,4 @@
 ---
-
 name: 価値
 about: ユーザーに届く価値を1つ書く Issue
 title: ""
