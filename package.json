@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "check": "biome check .",
-  "typecheck": "pnpm -r typecheck",
-  "test": "pnpm -r test"
-},
+    "check": "biome check .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
