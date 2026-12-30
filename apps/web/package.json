@@ -7,8 +7,12 @@
     "dev": "vite dev",
     "build": "cf build",
     "typecheck": "cf workers types && tsc",
-    "check:databases": "node scripts/checkDatabases.mjs",
-    "db:migrate:local": "node scripts/migrateLocal.mjs"
+    "check:databases": "node scripts/checkDatabases.mjs && node scripts/checkMigrations.mjs",
+    "db:migrate:local": "node scripts/migrate.mjs local",
+    "db:migrate:preview": "node scripts/migrate.mjs preview",
+    "db:migrate:production": "node scripts/migrate.mjs production",
+    "deploy:preview": "node scripts/migrate.mjs preview && cf previews deploy",
+    "deploy:production": "cf build && node scripts/migrate.mjs production && cf deploy --prebuilt"
   },
   "dependencies": {
     "@vinext/cloudflare": "^1.5.1",
