@@ -2,22 +2,18 @@
   "name": "api",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
     "typecheck": "tsc",
     "test": "vitest run",
-    "types": "wrangler types",
-    "check:preview-db": "node scripts/checkPreviewDatabase.mjs",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local",
-    "db:migrate:preview": "wrangler d1 migrations apply PREVIEW_DB --remote --config wrangler.preview-migrations.jsonc"
+    "db:generate": "drizzle-kit generate"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.30",
     "better-auth": "^1.7.30",
@@ -26,9 +22,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@types/node": "^26.6.12",
     "drizzle-kit": "^0.31.11",
-    "vitest": "^5.1.2",
-    "wrangler": "^4.176.0"
+    "vitest": "^5.1.2"
   }
 }

@@ -8,15 +8,16 @@
 
 ## 構成
 
-- apps/api：Cloudflare Workers + Hono + D1 + Better Auth
-- apps/web：Next.js（vinext）on Cloudflare Workers
+- apps/web：Next.js（vinext）on Cloudflare Workers。デプロイする Worker はこの1つだけで、worker/index.ts が /api/* を API に、それ以外を Next.js に渡す
+- packages/api：Hono + D1 + Better Auth。apps/web の Worker の中で動く
+- Worker の設定は apps/web/cloudflare.config.ts に書き、cf で扱う
 - apps/mobile：Expo（Expo Router）
 - packages/shared：API の型とバリデーション。web と mobile は必ずここの型を使う
 - パッケージ管理は pnpm
 
 ## アーキテクチャ（DDD）
 
-- apps/api/src は domain / application / infrastructure / presentation の4層
+- packages/api/src は domain / application / infrastructure / presentation の4層
 - 依存は presentation → application → domain の一方向。infrastructure は domain のインターフェースを実装する
 - domain は Hono、D1、外部ライブラリに依存しない
 - ビジネスルールは domain に書く。ルートやリポジトリには書かない
@@ -34,7 +35,7 @@
 - PR を出す前に型チェック（strict）、Biome、テストを通す
 - DB の変更は必ずマイグレーションファイルで行う
 - 新しいライブラリを入れるときは、理由を PR に書く
-- 秘密情報はコードに書かず、環境変数と wrangler の secret を使う
+- 秘密情報はコードに書かず、環境変数と cf の secret を使う。使う名前は cloudflare.config.ts で宣言する
 
 ## Issue の作り方
 

@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "check": "biome check . && pnpm --filter api check:preview-db",
+    "dev": "pnpm --filter web dev",
+    "check": "biome check . && pnpm --filter web check:databases",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test"
   },
