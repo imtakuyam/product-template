@@ -1,10 +1,11 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { betterAuth } from "better-auth";
 import { drizzle } from "drizzle-orm/d1";
+import type { ApiEnv } from "../../env";
 import * as schema from "../db/schema";
 
 // Workers では DB がリクエストの中でしか使えないので、毎回ここで作る
-export function createAuth(env: Env) {
+export function createAuth(env: ApiEnv) {
   const db = drizzle(env.DB, { schema });
   return betterAuth({
     baseURL: env.BETTER_AUTH_URL,

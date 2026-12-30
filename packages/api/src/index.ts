@@ -1,10 +1,11 @@
 import { Hono } from "hono";
+import type { ApiEnv } from "./env";
 import { createAuth } from "./infrastructure/auth/auth";
 import { notesRoute } from "./presentation/routes/notes";
 
-const app = new Hono<{ Bindings: Env }>();
+const app = new Hono<{ Bindings: ApiEnv }>();
 
-app.get("/health", (c) => c.json({ ok: true }));
+app.get("/api/health", (c) => c.json({ ok: true }));
 
 // 認証の入口。ログイン、ログアウト、セッション確認などは全部ここを通る
 app.on(["GET", "POST"], "/api/auth/*", (c) =>
@@ -14,8 +15,8 @@ app.on(["GET", "POST"], "/api/auth/*", (c) =>
 app.route("/api/notes", notesRoute);
 
 // 動作確認用のログインページ。手元でだけ動く。Web ができたら消す
-app.get("/dev/login", (c) => {
-  if (!c.env.BETTER_AUTH_URL.startsWith("http://localhost")) {
+app.get("/api/dev/login", (c) => {
+  if (!c.env.BETTER_AUTH_URL?.startsWith("http://localhost")) {
     return c.notFound();
   }
   return c.html(`<!doctype html>

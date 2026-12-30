@@ -1,8 +1,9 @@
 import { createMiddleware } from "hono/factory";
+import type { ApiEnv } from "../../env";
 import { createAuth } from "../../infrastructure/auth/auth";
 
 export type AuthenticatedEnv = {
-  Bindings: Env;
+  Bindings: ApiEnv;
   Variables: { userId: string };
 };
 
