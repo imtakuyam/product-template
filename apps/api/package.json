@@ -9,8 +9,10 @@
     "typecheck": "tsc",
     "test": "vitest run",
     "types": "wrangler types",
+    "check:preview-db": "node scripts/checkPreviewDatabase.mjs",
     "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local"
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:preview": "wrangler d1 migrations apply PREVIEW_DB --remote --config wrangler.preview-migrations.jsonc"
   },
   "keywords": [],
   "author": "",
