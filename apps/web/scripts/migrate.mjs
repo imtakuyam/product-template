@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "cross-spawn";
 import { readDatabaseId } from "./databaseId.mjs";
 
 const TARGETS = {
@@ -29,7 +29,7 @@ async function findProblem(name) {
 // cf は --local がないとリモートに流すので、手で打たずにここを通す
 async function migrate({ isPreview, flags }) {
   const id = await readDatabaseId({ isPreview });
-  const { status } = spawnSync(
+  const { error, status } = spawnSync(
     "cf",
     [
       ...["d1", "migrations", "apply", id],
@@ -38,6 +38,9 @@ async function migrate({ isPreview, flags }) {
     ],
     { stdio: "inherit" },
   );
+  if (error) {
+    console.error(`cf を起動できませんでした：${error.message}`);
+  }
   return status ?? 1;
 }
 
