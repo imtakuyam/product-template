@@ -30,6 +30,7 @@
       "matchPackageNames": ["@biomejs/biome", "vitest", "@types/**"],
       "matchUpdateTypes": ["patch"],
       "groupName": "開発ツールのパッチ",
+      "groupSlug": "dev-tools-patch",
       "automerge": true
     }
   ]
