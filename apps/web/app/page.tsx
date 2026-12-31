@@ -1,10 +1,10 @@
+import { MyNotes } from "@/src/features/note/MyNotes";
+
 export default function HomePage() {
   return (
-    <main className="p-8">
+    <main className="space-y-4 p-8">
       <h1 className="text-xl font-bold">Replace With Product</h1>
-      <a className="underline" href="/api/health">
-        API の動作確認
-      </a>
+      <MyNotes />
     </main>
   );
 }
