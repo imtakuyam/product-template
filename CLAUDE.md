@@ -11,6 +11,7 @@
 - apps/web：Next.js（vinext）on Cloudflare Workers。デプロイする Worker はこの1つだけで、worker/index.ts が /api/* を API に、それ以外を Next.js に渡す
 - packages/api：Hono + D1 + Better Auth。apps/web の Worker の中で動く
 - Worker の設定は apps/web/cloudflare.config.ts に書き、cf で扱う
+- プロダクトごとに差し替えるもの：アプリ名は apps/web/src/appName.ts、アイコンは apps/web/public の3つの画像（同じ名前とサイズで上書きする）
 - apps/mobile：Expo（Expo Router）
 - packages/shared：API の型とバリデーション。web と mobile は必ずここの型を使う
 - パッケージ管理は pnpm
